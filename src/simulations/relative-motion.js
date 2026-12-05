@@ -153,10 +153,10 @@ animate();
 
 
 function loadModel(filename, x, y, z, scale, parent = scene) {
-  loader.load(
-    `/src/assets/models/${filename}`,
-    (gltf) => {
-      const model = gltf.scene;
+loader.load(
+  `/models/${filename}`,
+  (gltf) => {
+    const model = gltf.scene;
 
       model.scale.setScalar(scale);
 
