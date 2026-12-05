@@ -106,7 +106,7 @@ export function initDistanceDisplacement(container) {
 
     <div class="readout-item">
       <span>VEKTOR Y</span>
-      <strong id="velocity-y">0.00 m/s</strong>
+      <strong id="velocity-z">0.00 m/s</strong>
     </div>
   `;
 
