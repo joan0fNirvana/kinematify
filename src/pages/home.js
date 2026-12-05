@@ -76,7 +76,7 @@ export function renderHome() {
             />
             <span class="module-number">02</span>
             <div class="module-icon">↔</div>
-            <h3>Jarak dan Perpindahan</h3>
+            <h3>Jarak, Perpindahan, Kelajuan, dan Kecepatan</h3>
             <p>Pahami perbedaan jarak, perpindahan, kelajuan, dan kecepatan.</p>
             <a href="#module-2">Explore Module →</a>
           </article>

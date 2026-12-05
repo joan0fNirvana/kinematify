@@ -672,16 +672,22 @@ speedSlider?.addEventListener('input', () => {
   const tabs = document.querySelectorAll('.module-tab');
   const contents = document.querySelectorAll('.module-tab-content');
 
-  function openTab(tabName) {
-    tabs.forEach(tab => {
-      tab.classList.toggle('active', tab.dataset.tab === tabName);
-    });
+ function openTab(tabName) {
+  tabs.forEach(tab => {
+    const isActive = tab.dataset.tab === tabName;
 
-    contents.forEach(content => {
-      content.classList.toggle('active', content.id === tabName);
-    });
-  }
+    tab.classList.toggle('active', isActive);
+    tab.setAttribute('aria-selected', isActive);
+  });
 
+  contents.forEach(content => {
+    const isActive = content.id === tabName;
+
+    content.classList.toggle('active', isActive);
+    content.hidden = !isActive;
+  });
+}
+openTab('materi');
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
       openTab(tab.dataset.tab);

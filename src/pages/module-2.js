@@ -1,3 +1,14 @@
+import {
+  initDistanceDisplacement,
+  setDistanceRoute,
+  setCustomDistanceRoute,
+  setDistanceSpeed,
+  playDistanceSimulation,
+  pauseDistanceSimulation,
+  resetDistanceSimulation,
+  setDistanceCameraMode
+} from '../simulations/distance-displacement.js';
+
 export function renderModule2() {
   return `
     <header class="navbar">
@@ -93,14 +104,11 @@ export function renderModule2() {
 
             <div class="lesson-illustration">
   <div class="illustration-placeholder">
-    <div style="padding: 24px; text-align: center;">
-      <p><strong>Ilustrasi Jarak dan Perpindahan</strong></p>
-      <p>
-        Gambar perbandingan panjang lintasan dengan
-        garis lurus dari titik awal menuju titik akhir
-        dapat ditambahkan di sini.
-      </p>
-    </div>
+    <img
+            src="/images/jarakperpindahan.png"
+            alt="Relative Motion"
+            class="relative-motion-illustration"
+          />
   </div>
 
   <p class="image-caption">
@@ -153,7 +161,7 @@ export function renderModule2() {
             </div>
 
             <div class="definition-item">
-              <h3>Kecepatan (v⃗)</h3>
+              <h3>Kecepatan (v →)</h3>
               <p>
                 Besar perpindahan yang ditempuh benda tiap satuan
                 waktu dengan memperhatikan arah geraknya.
@@ -187,7 +195,7 @@ export function renderModule2() {
             <div class="definition-item">
               <h3>Kecepatan</h3>
               <div class="formula-box">
-                v⃗ = Δs / t
+                v → = Δs / t
               </div>
               <p>
                 Kecepatan diperoleh dengan membagi perpindahan
@@ -509,64 +517,108 @@ export function renderModule2() {
           <div class="simulation-wrapper">
 
             <div class="simulation-stage">
-              <div
-                id="distance-displacement-scene"
-                style="width: 100%; min-height: 350px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px;"
-              >
-                <div>
-                  <h3>Simulation Coming Soon</h3>
-                  <p>
-                    Laboratorium interaktif untuk mengamati
-                    jarak dan perpindahan sedang dipersiapkan.
-                  </p>
-                </div>
+            <div class="route-selector">
+  <div class="route-selector-header">
+    <h3>Pilih Lintasan</h3>
+    <p>Tentukan jalur yang akan dilalui kendaraan.</p>
+  </div>
+
+  <div class="route-options">
+    <button class="route-option" data-route="straight">
+      Straight
+    </button>
+
+    <button class="route-option active" data-route="lShape">
+      L-Shaped
+    </button>
+
+    <button class="route-option" data-route="zigzag">
+      Zigzag
+    </button>
+
+    <button class="route-option" data-route="square">
+      Square
+    </button>
+  </div>
+  <div class="custom-route-editor">
+  <div class="custom-route-heading">
+    <h3>Custom Route Editor</h3>
+    <p>Klik bidang koordinat untuk menentukan titik lintasan.</p>
+  </div>
+
+  <canvas id="custom-route-canvas" width="600" height="360"></canvas>
+
+  <div class="custom-route-info">
+    <span id="custom-route-count">0 titik ditambahkan</span>
+    <span>Minimal 2 titik</span>
+  </div>
+
+  <div class="custom-route-actions">
+    <button id="undo-route-point">Undo</button>
+    <button id="clear-route-points">Clear</button>
+    <button id="apply-custom-route">Apply Route</button>
+  </div>
+</div>
+<div class="motion-control-panel">
+
+  <div class="motion-control-heading">
+    <h3>Motion Parameters</h3>
+    <p>Atur kelajuan kendaraan selama simulasi.</p>
+  </div>
+
+  <div class="speed-control">
+    <div class="speed-control-label">
+      <label for="distance-speed-slider">
+        Kelajuan Kendaraan
+      </label>
+
+      <strong id="distance-speed-display">
+        5.0 m/s
+      </strong>
+    </div>
+
+    <input
+      type="range"
+      id="distance-speed-slider"
+      min="1"
+      max="20"
+      step="0.5"
+      value="5"
+    />
+
+    <div class="speed-range-label">
+      <span>1 m/s</span>
+      <span>20 m/s</span>
+    </div>
+  </div>
+
+  <div class="velocity-legend">
+    <span class="velocity-dot"></span>
+    <span>Panah oranye = arah kecepatan kendaraan</span>
+  </div>
+
+</div>
+</div>
+
+
+              <div id="distance-displacement-scene">
               </div>
+
+
             </div>
 
             <div class="simulation-controls">
+            <button id="distance-play-btn">Play</button>
+  <button id="distance-pause-btn">Pause</button>
+  <button id="distance-reset-btn">Reset</button>
 
-              <div class="controls-header">
-                <div>
-                  <h3>Rencana Kontrol Simulasi</h3>
-                  <p>Fitur yang akan tersedia</p>
-                </div>
-
-                <span class="simulation-status">
-                  Dalam Pengembangan
-                </span>
+  <select id="distance-camera-select">
+    <option value="perspective">Perspective View</option>
+    <option value="top">Top View</option>
+  </select>
               </div>
 
-              <div class="definition-item">
-                <h3>01. Pilihan Lintasan</h3>
-                <p>
-                  Memilih lintasan lurus, lintasan berbelok,
-                  atau lintasan melingkar.
-                </p>
-              </div>
-
-              <div class="definition-item">
-                <h3>02. Animasi Pergerakan</h3>
-                <p>
-                  Mengamati benda bergerak dari titik awal
-                  menuju titik akhir.
-                </p>
-              </div>
-
-              <div class="definition-item">
-                <h3>03. Pengukuran Otomatis</h3>
-                <p>
-                  Menampilkan jarak total, besar perpindahan,
-                  dan arah perpindahan.
-                </p>
-              </div>
-
-              <div class="definition-item">
-                <h3>04. Perhitungan Gerak</h3>
-                <p>
-                  Menghitung kelajuan rata-rata dan
-                  kecepatan rata-rata berdasarkan waktu tempuh.
-                </p>
-              </div>
+             
 
             </div>
 
@@ -896,6 +948,44 @@ export function renderModule2() {
 // =====================================
 
 export function initModule2() {
+// =====================================
+// SPEED CONTROL
+// =====================================
+
+const speedSlider = document.getElementById(
+  'distance-speed-slider'
+);
+
+const speedDisplay = document.getElementById(
+  'distance-speed-display'
+);
+
+speedSlider?.addEventListener('input', () => {
+  const selectedSpeed = Number(speedSlider.value);
+
+  setDistanceSpeed(selectedSpeed);
+
+  if (speedDisplay) {
+    speedDisplay.textContent =
+      `${selectedSpeed.toFixed(1)} m/s`;
+  }
+});
+// Event listener pilihan lintasan
+const routeButtons = document.querySelectorAll('.route-option');
+
+routeButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    const selectedRoute = button.dataset.route;
+
+    // Mengganti lintasan
+    setDistanceRoute(selectedRoute);
+
+    // Memperbarui tombol aktif
+    routeButtons.forEach(item => {
+      item.classList.toggle('active', item === button);
+    });
+  });
+});
 
   // =====================================
   // TAB NAVIGATION
@@ -926,8 +1016,6 @@ if (simulationButton) {
 }
 
 function openTab(tabName) {
-
-  // Atur tombol tab yang aktif
   tabs.forEach(tab => {
     const isActive = tab.dataset.tab === tabName;
 
@@ -935,7 +1023,6 @@ function openTab(tabName) {
     tab.setAttribute('aria-selected', isActive);
   });
 
-  // Atur konten yang ditampilkan
   contents.forEach(content => {
     const isActive = content.id === tabName;
 
@@ -943,7 +1030,44 @@ function openTab(tabName) {
     content.hidden = !isActive;
   });
 
+  // Inisialisasi Three.js setelah tab simulasi terlihat
+  if (tabName === 'simulasi') {
+    requestAnimationFrame(() => {
+      const simulationContainer = document.getElementById(
+        'distance-displacement-scene'
+      );
+
+      initDistanceDisplacement(simulationContainer);
+    });
+  }
 }
+// =====================================
+// SIMULATION BUTTONS
+// =====================================
+
+document.getElementById('distance-play-btn')
+  ?.addEventListener('click', () => {
+    playDistanceSimulation();
+  });
+
+document.getElementById('distance-pause-btn')
+  ?.addEventListener('click', () => {
+    pauseDistanceSimulation();
+  });
+
+document.getElementById('distance-reset-btn')
+  ?.addEventListener('click', () => {
+    resetDistanceSimulation();
+  });
+
+// =====================================
+// CAMERA SELECTOR
+// =====================================
+
+document.getElementById('distance-camera-select')
+  ?.addEventListener('change', event => {
+    setDistanceCameraMode(event.target.value);
+  });
 
 // Tampilkan Materi saat halaman pertama dibuka
 openTab('materi');
@@ -1458,5 +1582,153 @@ tabs.forEach(tab => {
 
   // INITIALIZE
   updateQuizProgress();
+// =====================================
+// CUSTOM ROUTE EDITOR
+// =====================================
+
+const routeCanvas = document.getElementById('custom-route-canvas');
+const routeCtx = routeCanvas?.getContext('2d');
+
+const undoButton = document.getElementById('undo-route-point');
+const clearButton = document.getElementById('clear-route-points');
+const applyButton = document.getElementById('apply-custom-route');
+
+const routeCount = document.getElementById('custom-route-count');
+
+let customPoints = [];
+
+function drawCustomRoute() {
+  if (!routeCtx) return;
+
+  const width = routeCanvas.width;
+  const height = routeCanvas.height;
+
+  routeCtx.clearRect(0, 0, width, height);
+
+  // Background
+  routeCtx.fillStyle = '#eaf1f7';
+  routeCtx.fillRect(0, 0, width, height);
+
+  // Grid
+  routeCtx.strokeStyle = '#cbd5e1';
+  routeCtx.lineWidth = 1;
+
+  for (let x = 0; x <= width; x += 30) {
+    routeCtx.beginPath();
+    routeCtx.moveTo(x, 0);
+    routeCtx.lineTo(x, height);
+    routeCtx.stroke();
+  }
+
+  for (let y = 0; y <= height; y += 30) {
+    routeCtx.beginPath();
+    routeCtx.moveTo(0, y);
+    routeCtx.lineTo(width, y);
+    routeCtx.stroke();
+  }
+
+  // Sumbu koordinat
+  routeCtx.strokeStyle = '#64748b';
+  routeCtx.lineWidth = 2;
+
+  routeCtx.beginPath();
+  routeCtx.moveTo(width / 2, 0);
+  routeCtx.lineTo(width / 2, height);
+  routeCtx.stroke();
+
+  routeCtx.beginPath();
+  routeCtx.moveTo(0, height / 2);
+  routeCtx.lineTo(width, height / 2);
+  routeCtx.stroke();
+
+  // Garis lintasan
+  if (customPoints.length > 1) {
+    routeCtx.beginPath();
+
+    customPoints.forEach((point, index) => {
+      const x = ((point.x + 15) / 30) * width;
+      const y = ((15 - point.z) / 30) * height;
+
+      if (index === 0) {
+        routeCtx.moveTo(x, y);
+      } else {
+        routeCtx.lineTo(x, y);
+      }
+    });
+
+    routeCtx.strokeStyle = '#2563eb';
+    routeCtx.lineWidth = 4;
+    routeCtx.stroke();
+  }
+
+  // Titik-titik
+  customPoints.forEach((point, index) => {
+    const x = ((point.x + 15) / 30) * width;
+    const y = ((15 - point.z) / 30) * height;
+
+    routeCtx.beginPath();
+    routeCtx.arc(x, y, 7, 0, Math.PI * 2);
+
+    routeCtx.fillStyle =
+      index === 0 ? '#16a34a' :
+      index === customPoints.length - 1 ? '#dc2626' :
+      '#2563eb';
+
+    routeCtx.fill();
+
+    routeCtx.fillStyle = '#0f172a';
+    routeCtx.font = '12px Arial';
+    routeCtx.fillText(`P${index + 1}`, x + 10, y - 10);
+  });
+
+  routeCount.textContent =
+    `${customPoints.length} titik ditambahkan`;
+}
+
+// Klik bidang koordinat untuk menambah titik
+routeCanvas?.addEventListener('click', event => {
+  const rect = routeCanvas.getBoundingClientRect();
+
+  const x = (event.clientX - rect.left) / rect.width;
+  const y = (event.clientY - rect.top) / rect.height;
+
+  const worldX = x * 30 - 15;
+  const worldZ = 15 - y * 30;
+
+  customPoints.push({
+    x: worldX,
+    z: worldZ
+  });
+
+  drawCustomRoute();
+});
+
+// Undo titik terakhir
+undoButton?.addEventListener('click', () => {
+  customPoints.pop();
+  drawCustomRoute();
+});
+
+// Hapus semua titik
+clearButton?.addEventListener('click', () => {
+  customPoints = [];
+  drawCustomRoute();
+});
+
+// Terapkan lintasan
+applyButton?.addEventListener('click', () => {
+  if (customPoints.length < 2) {
+    alert('Tambahkan minimal 2 titik lintasan!');
+    return;
+  }
+
+  const success = setCustomDistanceRoute(customPoints);
+
+  if (success) {
+    alert('Custom route berhasil diterapkan!');
+  }
+});
+
+drawCustomRoute();
 
 }

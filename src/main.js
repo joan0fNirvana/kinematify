@@ -4,6 +4,13 @@ import { renderHome } from './pages/home.js';
 import { renderModule1, initModule1 } from './pages/module-1.js';
 import { renderModule2, initModule2 } from './pages/module-2.js';
 import { initRelativeMotion } from './simulations/relative-motion.js';
+import {
+  initDistanceDisplacement,
+  setDistanceCameraMode,
+  playDistanceSimulation,
+  pauseDistanceSimulation,
+  resetDistanceSimulation
+} from './simulations/distance-displacement.js';
 
 function renderPage() {
   const app = document.querySelector('#app');
@@ -35,6 +42,31 @@ function renderPage() {
     app.innerHTML = renderModule2();
 
     initModule2();
+const simulationContainer = document.getElementById(
+    'distance-displacement-scene'
+  );
+
+  if (simulationContainer) {
+    initDistanceDisplacement(simulationContainer);
+  }
+
+  // PLAY
+document.getElementById('distance-play-btn')
+  ?.addEventListener('click', playDistanceSimulation);
+
+// PAUSE
+document.getElementById('distance-pause-btn')
+  ?.addEventListener('click', pauseDistanceSimulation);
+
+// RESET
+document.getElementById('distance-reset-btn')
+  ?.addEventListener('click', resetDistanceSimulation);
+
+// CAMERA
+document.getElementById('distance-camera-select')
+  ?.addEventListener('change', (event) => {
+    setDistanceCameraMode(event.target.value);
+  });
 
   // HOME
   } else {
