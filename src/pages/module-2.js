@@ -617,14 +617,8 @@ export function renderModule2() {
     <option value="top">Top View</option>
   </select>
               </div>
-
-             
-
             </div>
-
-          </div>
-
-          <div class="simulation-info">
+        <div class="simulation-info">
             <h3>Tujuan Simulasi</h3>
             <p>
               Memahami bahwa jarak dan perpindahan merupakan
@@ -632,7 +626,7 @@ export function renderModule2() {
               kelajuan dan kecepatan dalam berbagai lintasan.
             </p>
           </div>
-
+          </div>
         </div>
 
         <!-- ================================= -->
