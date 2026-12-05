@@ -36,6 +36,9 @@ export function renderModule1() {
           <button class="module-tab" data-tab="simulasi">
             03. Simulasi 3D
           </button>
+          <button class="module-tab" data-tab="latihan">
+  04. Latihan Soal
+</button>
         </div>
 
         <!-- TAB MATERI -->
@@ -276,6 +279,208 @@ export function renderModule1() {
 
         </div>
 
+
+<!-- TAB LATIHAN SOAL -->
+<div class="module-tab-content" id="latihan">
+
+  <div class="section-heading-left">
+    <p class="eyebrow">TEST YOUR KNOWLEDGE</p>
+    <h2>Latihan Soal</h2>
+    <p>
+      Kerjakan keempat soal berikut untuk menguji pemahamanmu
+      mengenai titik acuan, gerak relatif, dan perubahan posisi.
+      Hasil dan pembahasan akan ditampilkan setelah semua soal dijawab.
+    </p>
+  </div>
+
+  <div class="quiz-progress">
+    <div class="quiz-progress-info">
+      <span>Progres Pengerjaan</span>
+      <strong id="quiz-progress-text">0 dari 4 soal dijawab</strong>
+    </div>
+    <div class="quiz-progress-track">
+      <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+    </div>
+  </div>
+
+  <div id="quiz-container">
+
+    <!-- SOAL 1 -->
+    <article class="quiz-question-card" data-question="0">
+      <span class="question-label">SOAL 01</span>
+      <h3>Konsep Gerak Relatif</h3>
+
+      <p>
+        Sebuah kereta sedang melaju meninggalkan stasiun.
+        Rudi duduk di dalam kereta, sedangkan Mira berdiri
+        di peron stasiun dan mengamati kereta tersebut.
+        Pernyataan yang tepat mengenai gerak kereta adalah ...
+      </p>
+
+      <div class="quiz-options">
+        <button class="quiz-option" data-question="0" data-answer="A">
+          <span class="quiz-option-letter">A</span>
+          Kereta diam relatif terhadap Mira dan Rudi.
+        </button>
+
+        <button class="quiz-option" data-question="0" data-answer="B">
+          <span class="quiz-option-letter">B</span>
+          Kereta bergerak relatif terhadap Rudi, tetapi diam relatif terhadap Mira.
+        </button>
+
+        <button class="quiz-option" data-question="0" data-answer="C">
+          <span class="quiz-option-letter">C</span>
+          Kereta bergerak relatif terhadap Rudi dan Mira.
+        </button>
+
+        <button class="quiz-option" data-question="0" data-answer="D">
+          <span class="quiz-option-letter">D</span>
+          Kereta diam relatif terhadap Rudi, tetapi bergerak relatif terhadap Mira.
+        </button>
+      </div>
+
+      <div class="quiz-feedback" id="quiz-feedback-0"></div>
+    </article>
+
+    <!-- SOAL 2 -->
+    <article class="quiz-question-card" data-question="1">
+      <span class="question-label">SOAL 02</span>
+      <h3>Gerak Relatif dan Titik Acuan</h3>
+
+      <p>
+        Dua perahu, X dan Y, bergerak dengan kecepatan yang sama
+        dan ke arah yang sama. Seorang penjaga dermaga mengamati
+        kedua perahu tersebut. Jika perahu X dijadikan titik acuan,
+        pernyataan yang benar adalah ...
+      </p>
+
+      <div class="quiz-options">
+        <button class="quiz-option" data-question="1" data-answer="A">
+          <span class="quiz-option-letter">A</span>
+          Perahu Y diam relatif terhadap X, sedangkan penjaga dermaga bergerak menjauh.
+        </button>
+
+        <button class="quiz-option" data-question="1" data-answer="B">
+          <span class="quiz-option-letter">B</span>
+          Perahu Y bergerak lebih cepat daripada X.
+        </button>
+
+        <button class="quiz-option" data-question="1" data-answer="C">
+          <span class="quiz-option-letter">C</span>
+          Perahu Y bergerak berlawanan arah terhadap X.
+        </button>
+
+        <button class="quiz-option" data-question="1" data-answer="D">
+          <span class="quiz-option-letter">D</span>
+          Penjaga dermaga diam relatif terhadap X.
+        </button>
+      </div>
+
+      <div class="quiz-feedback" id="quiz-feedback-1"></div>
+    </article>
+
+    <!-- SOAL 3 -->
+    <article class="quiz-question-card" data-question="2">
+      <span class="question-label">SOAL 03</span>
+      <h3>Perubahan Posisi</h3>
+
+      <p>
+        Sebuah mobil bergerak pada lintasan garis lurus.
+        Mula-mula mobil berada pada posisi +7 meter.
+        Setelah 5 detik, mobil berada pada posisi -11 meter.
+        Pernyataan yang tepat adalah ...
+      </p>
+
+      <div class="quiz-options">
+        <button class="quiz-option" data-question="2" data-answer="A">
+          <span class="quiz-option-letter">A</span>
+          Perubahan posisi sebesar +18 meter dan mobil bergerak ke kanan.
+        </button>
+
+        <button class="quiz-option" data-question="2" data-answer="B">
+          <span class="quiz-option-letter">B</span>
+          Perubahan posisi sebesar -4 meter dan mobil bergerak ke kiri.
+        </button>
+
+        <button class="quiz-option" data-question="2" data-answer="C">
+          <span class="quiz-option-letter">C</span>
+          Perubahan posisi sebesar -18 meter dan mobil bergerak ke kiri.
+        </button>
+
+        <button class="quiz-option" data-question="2" data-answer="D">
+          <span class="quiz-option-letter">D</span>
+          Perubahan posisi sebesar +4 meter dan mobil bergerak ke kanan.
+        </button>
+      </div>
+
+      <div class="quiz-feedback" id="quiz-feedback-2"></div>
+    </article>
+
+    <!-- SOAL 4 -->
+    <article class="quiz-question-card" data-question="3">
+      <span class="question-label">SOAL 04</span>
+      <h3>Perubahan Posisi dan Arah Gerak</h3>
+
+      <p>
+        Seekor kelinci mula-mula berada pada posisi +4 meter
+        di sebelah timur titik acuan. Setelah 6 detik, kelinci
+        berada pada posisi +19 meter di sebelah timur titik acuan.
+        Pernyataan yang tepat adalah ...
+      </p>
+
+      <div class="quiz-options">
+        <button class="quiz-option" data-question="3" data-answer="A">
+          <span class="quiz-option-letter">A</span>
+          Perubahan posisi sebesar +15 meter ke arah timur dan kelinci bergerak.
+        </button>
+
+        <button class="quiz-option" data-question="3" data-answer="B">
+          <span class="quiz-option-letter">B</span>
+          Perubahan posisi sebesar -15 meter ke arah barat dan kelinci bergerak.
+        </button>
+
+        <button class="quiz-option" data-question="3" data-answer="C">
+          <span class="quiz-option-letter">C</span>
+          Perubahan posisi sebesar +23 meter ke arah timur dan kelinci diam.
+        </button>
+
+        <button class="quiz-option" data-question="3" data-answer="D">
+          <span class="quiz-option-letter">D</span>
+          Perubahan posisi sebesar -23 meter ke arah barat dan kelinci diam.
+        </button>
+      </div>
+
+      <div class="quiz-feedback" id="quiz-feedback-3"></div>
+    </article>
+
+  </div>
+
+  <div class="quiz-submit-area">
+    <p id="quiz-submit-info">
+      Jawab seluruh soal untuk membuka hasil pengerjaan.
+    </p>
+
+    <button id="quiz-submit-btn" class="quiz-submit-btn" disabled>
+      Periksa Jawaban
+    </button>
+  </div>
+
+  <div class="quiz-result" id="quiz-result">
+    <div class="quiz-score-card">
+      <span class="eyebrow">QUIZ COMPLETED</span>
+      <h3>Hasil Latihan Soal</h3>
+      <div class="quiz-score" id="quiz-score">0/4</div>
+      <p id="quiz-score-message"></p>
+    </div>
+
+    <button id="quiz-retry-btn" class="quiz-submit-btn">
+      Kerjakan Ulang
+    </button>
+  </div>
+
+</div>
+
+
         <!-- TAB SIMULASI -->
         <div class="module-tab-content" id="simulasi">
 
@@ -489,6 +694,240 @@ speedSlider?.addEventListener('input', () => {
       document.querySelector('.module-workspace')
         ?.scrollIntoView({ behavior: 'smooth' });
     });
+
+    
+// =====================================
+// LATIHAN SOAL - QUIZ SYSTEM
+// =====================================
+
+const quizContainer = document.querySelector('#quiz-container');
+const submitQuizBtn = document.querySelector('#quiz-submit-btn');
+const retryQuizBtn = document.querySelector('#quiz-retry-btn');
+
+const progressText = document.querySelector('#quiz-progress-text');
+const progressFill = document.querySelector('#quiz-progress-fill');
+const submitInfo = document.querySelector('#quiz-submit-info');
+
+const quizResult = document.querySelector('#quiz-result');
+const quizScore = document.querySelector('#quiz-score');
+const quizScoreMessage = document.querySelector('#quiz-score-message');
+
+const correctAnswers = ['D', 'A', 'C', 'A'];
+
+const explanations = [
+  `
+    <strong>Jawaban: D.</strong>
+    Kereta diam relatif terhadap Rudi karena Rudi berada di dalam
+    kereta dan tidak berubah posisi terhadap kereta.
+    Namun, kereta bergerak relatif terhadap Mira karena posisi
+    kereta terus berubah terhadap Mira yang berada di peron.
+  `,
+
+  `
+    <strong>Jawaban: A.</strong>
+    Kedua perahu memiliki kecepatan dan arah yang sama.
+    Akibatnya, jarak antara X dan Y tetap sehingga Y diam
+    relatif terhadap X. Sementara itu, penjaga dermaga
+    terlihat bergerak menjauh jika diamati dari X.
+  `,
+
+  `
+    <strong>Jawaban: C.</strong>
+    Gunakan rumus perubahan posisi:
+    <br><br>
+    Δx = x₂ − x₁
+    <br>
+    Δx = -11 − 7
+    <br>
+    Δx = -18 meter
+    <br><br>
+    Tanda negatif menunjukkan arah ke kiri.
+    Mobil dikatakan bergerak karena posisinya berubah
+    selama selang waktu 5 detik.
+  `,
+
+  `
+    <strong>Jawaban: A.</strong>
+    Gunakan rumus perubahan posisi:
+    <br><br>
+    Δx = x₂ − x₁
+    <br>
+    Δx = 19 − 4
+    <br>
+    Δx = +15 meter
+    <br><br>
+    Tanda positif menunjukkan arah ke timur.
+    Kelinci dikatakan bergerak karena posisinya berubah
+    selama selang waktu 6 detik.
+  `
+];
+
+let userAnswers = {};
+let quizSubmitted = false;
+
+function updateQuizProgress() {
+  const answeredCount = Object.keys(userAnswers).length;
+  const percentage = (answeredCount / correctAnswers.length) * 100;
+
+  if (progressText) {
+    progressText.textContent =
+      `${answeredCount} dari ${correctAnswers.length} soal dijawab`;
+  }
+
+  if (progressFill) {
+    progressFill.style.width = `${percentage}%`;
+  }
+
+  if (submitQuizBtn) {
+    submitQuizBtn.disabled =
+      answeredCount !== correctAnswers.length || quizSubmitted;
+  }
+
+  if (submitInfo) {
+    submitInfo.textContent =
+      answeredCount === correctAnswers.length
+        ? 'Semua soal sudah dijawab. Kamu bisa memeriksa jawaban sekarang.'
+        : 'Jawab seluruh soal untuk membuka hasil pengerjaan.';
+  }
+}
+
+// Memilih jawaban
+quizContainer?.addEventListener('click', (event) => {
+  const option = event.target.closest('.quiz-option');
+
+  if (!option || quizSubmitted) return;
+
+  const questionIndex = Number(option.dataset.question);
+  const selectedAnswer = option.dataset.answer;
+
+  userAnswers[questionIndex] = selectedAnswer;
+
+  const questionCard = option.closest('.quiz-question-card');
+
+  questionCard.querySelectorAll('.quiz-option').forEach(button => {
+    button.classList.remove('selected');
+  });
+
+  option.classList.add('selected');
+
+  updateQuizProgress();
+});
+
+// Mengirim jawaban
+submitQuizBtn?.addEventListener('click', () => {
+  if (Object.keys(userAnswers).length !== correctAnswers.length) return;
+  if (quizSubmitted) return;
+
+  quizSubmitted = true;
+
+  let score = 0;
+
+  correctAnswers.forEach((correctAnswer, index) => {
+    const questionCard = document.querySelector(
+      `.quiz-question-card[data-question="${index}"]`
+    );
+
+    const selectedAnswer = userAnswers[index];
+    const isCorrect = selectedAnswer === correctAnswer;
+
+    if (isCorrect) score++;
+
+    const options = questionCard.querySelectorAll('.quiz-option');
+
+    options.forEach(option => {
+      option.disabled = true;
+
+      if (option.dataset.answer === correctAnswer) {
+        option.classList.add('correct');
+      }
+
+      if (
+        option.dataset.answer === selectedAnswer &&
+        !isCorrect
+      ) {
+        option.classList.add('incorrect');
+      }
+    });
+
+    const feedback = document.querySelector(`#quiz-feedback-${index}`);
+
+    feedback.innerHTML = `
+      <div class="quiz-result-status ${isCorrect ? 'correct' : 'incorrect'}">
+        ${isCorrect ? 'Jawaban Benar' : 'Jawaban Kurang Tepat'}
+      </div>
+
+      <p>
+        Jawabanmu: <strong>${selectedAnswer}</strong>
+        ${!isCorrect ? `| Jawaban benar: <strong>${correctAnswer}</strong>` : ''}
+      </p>
+
+      <div class="quiz-explanation">
+        ${explanations[index]}
+      </div>
+    `;
+
+    feedback.style.display = 'block';
+  });
+
+  // Tampilkan nilai akhir
+  quizScore.textContent = `${score}/${correctAnswers.length}`;
+
+  const percentage = (score / correctAnswers.length) * 100;
+
+  if (percentage === 100) {
+    quizScoreMessage.textContent =
+      'Sempurna! Kamu berhasil menjawab semua soal dengan benar.';
+  } else if (percentage >= 75) {
+    quizScoreMessage.textContent =
+      'Bagus! Kamu sudah memahami sebagian besar materi.';
+  } else if (percentage >= 50) {
+    quizScoreMessage.textContent =
+      'Cukup baik. Pelajari kembali pembahasan untuk meningkatkan pemahamanmu.';
+  } else {
+    quizScoreMessage.textContent =
+      'Tetap semangat! Baca kembali materi dan pembahasannya, lalu coba lagi.';
+  }
+
+  quizResult.classList.add('visible');
+
+  submitQuizBtn.disabled = true;
+  submitQuizBtn.textContent = 'Jawaban Sudah Diperiksa';
+
+  quizResult.scrollIntoView({
+    behavior: 'smooth',
+    block: 'center'
+  });
+});
+
+// Mengulang kuis
+retryQuizBtn?.addEventListener('click', () => {
+  userAnswers = {};
+  quizSubmitted = false;
+
+  document.querySelectorAll('.quiz-option').forEach(option => {
+    option.disabled = false;
+    option.classList.remove('selected', 'correct', 'incorrect');
+  });
+
+  document.querySelectorAll('.quiz-feedback').forEach(feedback => {
+    feedback.innerHTML = '';
+    feedback.style.display = 'none';
+  });
+
+  quizResult.classList.remove('visible');
+
+  submitQuizBtn.textContent = 'Periksa Jawaban';
+
+  updateQuizProgress();
+
+  document.querySelector('#latihan')?.scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  });
+});
+
+updateQuizProgress();
+
 
 const observerCameraBtn = document.querySelector('#observer-camera-btn');
 const vehicleCameraBtn = document.querySelector('#vehicle-camera-btn');
