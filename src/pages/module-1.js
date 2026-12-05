@@ -488,8 +488,8 @@ export function renderModule1() {
             <p class="eyebrow">INTERACTIVE 3D LABORATORY</p>
             <h2>Simulasi Gerak Relatif</h2>
             <p>
-              Amati perbedaan pengamatan gerak dari dalam bus
-              dan dari luar bus.
+              Amati perbedaan pengamatan gerak dari dalam mobil
+              dan dari luar mobil.
             </p>
           </div>
 

@@ -78,7 +78,7 @@ export function renderHome() {
             <div class="module-icon">↔</div>
             <h3>Jarak dan Perpindahan</h3>
             <p>Pahami perbedaan jarak, perpindahan, kelajuan, dan kecepatan.</p>
-            <a href="#">Explore Module →</a>
+            <a href="#module-2">Explore Module →</a>
           </article>
 
           <article class="module-card">
