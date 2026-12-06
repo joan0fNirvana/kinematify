@@ -1591,11 +1591,15 @@ const routeCount = document.getElementById('custom-route-count');
 
 let customPoints = [];
 
+
 function drawCustomRoute() {
   if (!routeCtx) return;
 
   const width = routeCanvas.width;
   const height = routeCanvas.height;
+
+  // Satu meter = 20 piksel
+  const pixelsPerMeter = 20;
 
   routeCtx.clearRect(0, 0, width, height);
 
@@ -1603,25 +1607,25 @@ function drawCustomRoute() {
   routeCtx.fillStyle = '#eaf1f7';
   routeCtx.fillRect(0, 0, width, height);
 
-  // Grid
+  // Grid: setiap 20 piksel = 1 meter
   routeCtx.strokeStyle = '#cbd5e1';
   routeCtx.lineWidth = 1;
 
-  for (let x = 0; x <= width; x += 30) {
+  for (let x = 0; x <= width; x += pixelsPerMeter) {
     routeCtx.beginPath();
     routeCtx.moveTo(x, 0);
     routeCtx.lineTo(x, height);
     routeCtx.stroke();
   }
 
-  for (let y = 0; y <= height; y += 30) {
+  for (let y = 0; y <= height; y += pixelsPerMeter) {
     routeCtx.beginPath();
     routeCtx.moveTo(0, y);
     routeCtx.lineTo(width, y);
     routeCtx.stroke();
   }
 
-  // Sumbu koordinat
+  // Sumbu koordinat di tengah canvas
   routeCtx.strokeStyle = '#64748b';
   routeCtx.lineWidth = 2;
 
@@ -1635,13 +1639,20 @@ function drawCustomRoute() {
   routeCtx.lineTo(width, height / 2);
   routeCtx.stroke();
 
+  // Konversi koordinat meter ke piksel
+  const toCanvasX = x =>
+    width / 2 + x * pixelsPerMeter;
+
+  const toCanvasY = z =>
+    height / 2 - z * pixelsPerMeter;
+
   // Garis lintasan
   if (customPoints.length > 1) {
     routeCtx.beginPath();
 
     customPoints.forEach((point, index) => {
-      const x = ((point.x + 15) / 30) * width;
-      const y = ((15 - point.z) / 30) * height;
+      const x = toCanvasX(point.x);
+      const y = toCanvasY(point.z);
 
       if (index === 0) {
         routeCtx.moveTo(x, y);
@@ -1657,8 +1668,8 @@ function drawCustomRoute() {
 
   // Titik-titik
   customPoints.forEach((point, index) => {
-    const x = ((point.x + 15) / 30) * width;
-    const y = ((15 - point.z) / 30) * height;
+    const x = toCanvasX(point.x);
+    const y = toCanvasY(point.z);
 
     routeCtx.beginPath();
     routeCtx.arc(x, y, 7, 0, Math.PI * 2);
@@ -1675,27 +1686,48 @@ function drawCustomRoute() {
     routeCtx.fillText(`P${index + 1}`, x + 10, y - 10);
   });
 
-  routeCount.textContent =
-    `${customPoints.length} titik ditambahkan`;
+  if (routeCount) {
+    routeCount.textContent =
+      `${customPoints.length} titik ditambahkan`;
+  }
 }
 
+
 // Klik bidang koordinat untuk menambah titik
+
 routeCanvas?.addEventListener('click', event => {
   const rect = routeCanvas.getBoundingClientRect();
 
-  const x = (event.clientX - rect.left) / rect.width;
-  const y = (event.clientY - rect.top) / rect.height;
+  const pixelsPerMeter = 20;
 
-  const worldX = x * 30 - 15;
-  const worldZ = 15 - y * 30;
+  // Posisi klik dalam koordinat asli canvas
+  const canvasX =
+    (event.clientX - rect.left) *
+    (routeCanvas.width / rect.width);
+
+  const canvasY =
+    (event.clientY - rect.top) *
+    (routeCanvas.height / rect.height);
+
+  // Konversi piksel menjadi meter
+  const worldX =
+    (canvasX - routeCanvas.width / 2) / pixelsPerMeter;
+
+  const worldZ =
+    (routeCanvas.height / 2 - canvasY) / pixelsPerMeter;
+
+  // Bulatkan ke kotak grid terdekat
+  const snappedX = Math.round(worldX);
+  const snappedZ = Math.round(worldZ);
 
   customPoints.push({
-    x: worldX,
-    z: worldZ
+    x: snappedX,
+    z: snappedZ
   });
 
   drawCustomRoute();
 });
+
 
 // Undo titik terakhir
 undoButton?.addEventListener('click', () => {

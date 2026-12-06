@@ -53,6 +53,8 @@ let speed = 5;
 let isMoving = false;
 
 let distanceTravelled = 0;
+let elapsedTime = 0;
+let timerElement;
 
 let travelledLine;
 let routeLine;
@@ -88,6 +90,11 @@ export function initDistanceDisplacement(container) {
       <span>PERPINDAHAN</span>
       <strong id="displacement-value">0.00 m</strong>
     </div>
+
+    <div class="readout-item">
+  <span>WAKTU</span>
+  <strong id="simulation-time">00:00.00</strong>
+</div>
 
     <div class="readout-item">
       <span>KELAJUAN</span>
@@ -161,6 +168,8 @@ export function initDistanceDisplacement(container) {
   );
 
   scene.add(grid);
+
+
 
   // Route line
   startPosition = route[0].clone();
@@ -270,9 +279,10 @@ export function initDistanceDisplacement(container) {
 
     const delta = clock.getDelta();
 
-    if (isMoving && vehicle) {
-      moveVehicle(delta);
-    }
+if (isMoving && vehicle) {
+  elapsedTime += delta;
+  moveVehicle(delta);
+}
 
     updateMeasurements();
 
@@ -299,6 +309,19 @@ export function initDistanceDisplacement(container) {
   updateMeasurements();
 }
 
+
+// =====================================
+//TIME
+
+function formatSimulationTime(time) {
+  const minutes = Math.floor(time / 60);
+  const seconds = time % 60;
+
+  return (
+    `${String(minutes).padStart(2, '0')}:` +
+    `${seconds.toFixed(2).padStart(5, '0')}`
+  );
+}
 
 // =====================================
 // MOVE VEHICLE
@@ -472,43 +495,56 @@ function updateMeasurements() {
     velocityArrow.visible = false;
   }
 
-  // 6. Update readout values
-  const distanceElement = document.getElementById('distance-value');
-  const displacementElement = document.getElementById('displacement-value');
-  const speedElement = document.getElementById('speed-value');
-  const velocityElement = document.getElementById('velocity-value');
-  const velocityXElement = document.getElementById('velocity-x');
-  const velocityZElement = document.getElementById('velocity-z');
+// 6. Update readout values
+const distanceElement = document.getElementById('distance-value');
+const displacementElement = document.getElementById('displacement-value');
+const speedElement = document.getElementById('speed-value');
+const velocityElement = document.getElementById('velocity-value');
+const velocityXElement = document.getElementById('velocity-x');
+const velocityZElement = document.getElementById('velocity-z');
 
-  if (distanceElement) {
-    distanceElement.textContent =
-      `${distanceTravelled.toFixed(2)} m`;
-  }
+timerElement = document.getElementById('simulation-time');
 
-  if (displacementElement) {
-    displacementElement.textContent =
-      `${displacement.toFixed(2)} m`;
-  }
+// Calculate average speed
+const averageSpeed = elapsedTime > 0
+  ? distanceTravelled / elapsedTime
+  : 0;
 
-  if (speedElement) {
-    speedElement.textContent =
-      `${speed.toFixed(2)} m/s`;
-  }
+if (distanceElement) {
+  distanceElement.textContent =
+    `${distanceTravelled.toFixed(2)} m`;
+}
 
-  if (velocityElement) {
-    velocityElement.textContent =
-      `${velocityMagnitude.toFixed(2)} m/s`;
-  }
+if (displacementElement) {
+  displacementElement.textContent =
+    `${displacement.toFixed(2)} m`;
+}
 
-  if (velocityXElement) {
-    velocityXElement.textContent =
-      `${velocityX.toFixed(2)} m/s`;
-  }
+if (speedElement) {
+  speedElement.textContent =
+    `${speed.toFixed(2)} m/s`;
+}
 
-  if (velocityZElement) {
-    velocityZElement.textContent =
-      `${velocityZ.toFixed(2)} m/s`;
-  }
+if (velocityElement) {
+  velocityElement.textContent =
+    `${velocityMagnitude.toFixed(2)} m/s`;
+}
+
+if (velocityXElement) {
+  velocityXElement.textContent =
+    `${velocityX.toFixed(2)} m/s`;
+}
+
+if (velocityZElement) {
+  velocityZElement.textContent =
+    `${velocityZ.toFixed(2)} m/s`;
+}
+
+if (timerElement) {
+  timerElement.textContent =
+    formatSimulationTime(elapsedTime);
+}
+
 }
 
 
@@ -531,6 +567,7 @@ export function resetDistanceSimulation() {
   currentSegment = 0;
   segmentProgress = 0;
   distanceTravelled = 0;
+  elapsedTime = 0;
 
   if (vehicle) {
     vehicle.position.copy(route[0]);
@@ -609,6 +646,7 @@ function resetRouteObjects() {
   currentSegment = 0;
   segmentProgress = 0;
   distanceTravelled = 0;
+  elapsedTime = 0;
 
   if (vehicle) {
     vehicle.position.copy(startPosition);
