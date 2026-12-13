@@ -3,7 +3,10 @@ import './style.css';
 import { renderHome } from './pages/home.js';
 import { renderModule1, initModule1 } from './pages/module-1.js';
 import { renderModule2, initModule2 } from './pages/module-2.js';
+import { renderModule3, initModule3 } from './pages/module-3.js';
+
 import { initRelativeMotion } from './simulations/relative-motion.js';
+
 import {
   initDistanceDisplacement,
   setDistanceCameraMode,
@@ -11,6 +14,7 @@ import {
   pauseDistanceSimulation,
   resetDistanceSimulation
 } from './simulations/distance-displacement.js';
+
 
 function renderPage() {
   const app = document.querySelector('#app');
@@ -23,8 +27,10 @@ function renderPage() {
   console.log('URL:', window.location.href);
   console.log('HASH:', window.location.hash);
 
+
   // MODULE 1
   if (window.location.hash === '#module-1') {
+
     app.innerHTML = renderModule1();
 
     initModule1();
@@ -37,45 +43,59 @@ function renderPage() {
       initRelativeMotion(simulationTab);
     }
 
+
   // MODULE 2
   } else if (window.location.hash === '#module-2') {
+
     app.innerHTML = renderModule2();
 
     initModule2();
-const simulationContainer = document.getElementById(
-    'distance-displacement-scene'
-  );
 
-  if (simulationContainer) {
-    initDistanceDisplacement(simulationContainer);
-  }
+    const simulationContainer = document.getElementById(
+      'distance-displacement-scene'
+    );
 
-  // PLAY
-document.getElementById('distance-play-btn')
-  ?.addEventListener('click', playDistanceSimulation);
+    if (simulationContainer) {
+      initDistanceDisplacement(simulationContainer);
+    }
 
-// PAUSE
-document.getElementById('distance-pause-btn')
-  ?.addEventListener('click', pauseDistanceSimulation);
+    // PLAY
+    document.getElementById('distance-play-btn')
+      ?.addEventListener('click', playDistanceSimulation);
 
-// RESET
-document.getElementById('distance-reset-btn')
-  ?.addEventListener('click', resetDistanceSimulation);
+    // PAUSE
+    document.getElementById('distance-pause-btn')
+      ?.addEventListener('click', pauseDistanceSimulation);
 
-// CAMERA
-document.getElementById('distance-camera-select')
-  ?.addEventListener('change', (event) => {
-    setDistanceCameraMode(event.target.value);
-  });
+    // RESET
+    document.getElementById('distance-reset-btn')
+      ?.addEventListener('click', resetDistanceSimulation);
+
+    // CAMERA
+    document.getElementById('distance-camera-select')
+      ?.addEventListener('change', (event) => {
+        setDistanceCameraMode(event.target.value);
+      });
+
+
+  // MODULE 3
+  } else if (window.location.hash === '#module-3') {
+
+    app.innerHTML = renderModule3();
+
+    initModule3();
+
 
   // HOME
   } else {
+
     app.innerHTML = renderHome();
+
   }
 
-  // Kembali ke atas setiap berpindah halaman
   window.scrollTo(0, 0);
 }
+
 
 // Jalankan saat halaman pertama kali dibuka
 renderPage();
