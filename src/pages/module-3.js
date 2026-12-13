@@ -834,7 +834,7 @@ export function renderModule3() {
             
               <div id="glb-graphs-simulation"></div>
                 
-              </div>
+             
             
           </article>
 
