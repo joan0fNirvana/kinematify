@@ -27,7 +27,7 @@ export function initGLBBDrivingSimulation(container) {
     <button id="glbb-pause-btn">Pause</button>
     <button id="glbb-reset-btn">Reset</button>
   </div>
-  
+
      <!-- STATISTIK DI ATAS VIEWPORT -->
 <div class="glbb-stats">
   <div class="glbb-stat">
@@ -235,8 +235,13 @@ export function initGLBBDrivingSimulation(container) {
   // ROAD
   // ==========================================
 
+
+  // ==========================================
+  // ROAD - SUBURBAN NEIGHBORHOOD
+  // ==========================================
+
   const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(500, 2000),
+    new THREE.PlaneGeometry(180, 180),
     new THREE.MeshStandardMaterial({
       color: 0x47734b,
       roughness: 1
@@ -245,48 +250,90 @@ export function initGLBBDrivingSimulation(container) {
 
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = -0.12;
+  ground.receiveShadow = true;
   scene.add(ground);
 
-  const road = new THREE.Mesh(
-    new THREE.PlaneGeometry(12, 2000),
-    new THREE.MeshStandardMaterial({
-      color: 0x30343b,
-      roughness: 1
-    })
-  );
-
-  road.rotation.x = -Math.PI / 2;
-  road.position.y = -0.08;
-  scene.add(road);
-
-  // Garis tepi jalan
-  const edgeMaterial = new THREE.MeshBasicMaterial({
-    color: 0xffffff
+  const roadMaterial = new THREE.MeshStandardMaterial({
+    color: 0x30343b,
+    roughness: 1
   });
 
-  [-5.7, 5.7].forEach(x => {
-    const edge = new THREE.Mesh(
-      new THREE.BoxGeometry(0.12, 0.025, 2000),
-      edgeMaterial
+  const roadWidth = 12;
+  const roadLength = 180;
+
+  // Area jalan yang nantinya digunakan
+  // untuk memeriksa batas pergerakan mobil.
+  const drivableAreas = [];
+
+  function addRoad(x, z, horizontal = false) {
+    const road = new THREE.Mesh(
+      new THREE.PlaneGeometry(
+        horizontal ? roadLength : roadWidth,
+        horizontal ? roadWidth : roadLength
+      ),
+      roadMaterial
     );
-    edge.position.set(x, -0.045, 0);
-    scene.add(edge);
+
+    road.rotation.x = -Math.PI / 2;
+    road.position.set(x, -0.08, z);
+    road.receiveShadow = true;
+    scene.add(road);
+
+    drivableAreas.push({
+      x,
+      z,
+      halfWidth: roadWidth / 2,
+      halfLength: roadLength / 2,
+      horizontal
+    });
+  }
+
+  // Tiga jalan vertikal
+  [-30, 0, 30].forEach(x => {
+    addRoad(x, 0, false);
   });
 
-  // Marka tengah jalan
+  // Tiga jalan horizontal
+  [-30, 0, 30].forEach(z => {
+    addRoad(0, z, true);
+  });
+
+  // ==========================================
+  // ROAD MARKINGS
+  // ==========================================
+
   const lineMaterial = new THREE.MeshBasicMaterial({
     color: 0xf8e9a1
   });
 
-  for (let z = -990; z <= 990; z += 12) {
-    const line = new THREE.Mesh(
-      new THREE.BoxGeometry(0.13, 0.025, 5),
+  function addRoadMarking(x, z, horizontal = false) {
+    const marking = new THREE.Mesh(
+      new THREE.BoxGeometry(
+        horizontal ? 5 : 0.13,
+        0.025,
+        horizontal ? 0.13 : 5
+      ),
       lineMaterial
     );
 
-    line.position.set(0, -0.04, z);
-    scene.add(line);
+    marking.position.set(x, -0.04, z);
+    scene.add(marking);
   }
+
+  // Marka jalan vertikal
+  [-30, 0, 30].forEach(x => {
+    for (let z = -85; z <= 85; z += 12) {
+      addRoadMarking(x, z, false);
+    }
+  });
+
+  // Marka jalan horizontal
+  [-30, 0, 30].forEach(z => {
+    for (let x = -85; x <= 85; x += 12) {
+      addRoadMarking(x, z, true);
+    }
+  });
+
 
   // ==========================================
   // MOBIL BLENDER
@@ -296,6 +343,137 @@ export function initGLBBDrivingSimulation(container) {
   scene.add(car);
 
   const loader = new GLTFLoader();
+
+
+  // ==========================================
+  // ENVIRONMENT MODELS - HOUSES & CATS
+  // ==========================================
+
+// ==========================================
+// COLLISION SYSTEM
+// ==========================================
+
+const environmentColliders = [];
+
+  function loadEnvironmentModel(path, targetSize, placements) {
+    loader.load(
+      path,
+      (gltf) => {
+        const originalModel = gltf.scene;
+
+        // Normalisasi ukuran model
+        const initialBox = new THREE.Box3().setFromObject(originalModel);
+        const initialSize = new THREE.Vector3();
+        initialBox.getSize(initialSize);
+
+        const maxDimension = Math.max(
+          initialSize.x,
+          initialSize.y,
+          initialSize.z
+        );
+
+        const scale = targetSize / maxDimension;
+        originalModel.scale.setScalar(scale);
+
+        // Pusatkan model dan letakkan di permukaan tanah
+        const scaledBox = new THREE.Box3().setFromObject(originalModel);
+        const center = new THREE.Vector3();
+        scaledBox.getCenter(center);
+
+        originalModel.position.x -= center.x;
+        originalModel.position.z -= center.z;
+        originalModel.position.y -= scaledBox.min.y;
+
+        originalModel.traverse((child) => {
+          if (child.isMesh) {
+            child.castShadow = true;
+            child.receiveShadow = true;
+          }
+        });
+
+        // Buat salinan model di setiap posisi
+       placements.forEach((placement) => {
+  const object = originalModel.clone(true);
+
+  object.position.set(
+    placement.x,
+    originalModel.position.y,
+    placement.z
+  );
+
+  object.rotation.y = placement.rotation || 0;
+
+  scene.add(object);
+
+  // Simpan batas objek untuk collision
+  object.updateMatrixWorld(true);
+
+const collider = new THREE.Box3().setFromObject(object);
+
+// Perkecil area collision agar tidak terlalu sensitif
+collider.min.x += 0.8;
+collider.max.x -= 0.8;
+collider.min.z += 0.8;
+collider.max.z -= 0.8;
+
+// Abaikan bagian atas objek
+collider.max.y = collider.min.y + 3;
+
+environmentColliders.push(collider);
+});
+
+        console.log(`${path} berhasil dimuat!`);
+      },
+      undefined,
+      (error) => {
+        console.error(`Gagal memuat ${path}:`, error);
+      }
+    );
+  }
+
+  // RUMAH PERTAMA
+ loadEnvironmentModel('/models/house.glb', 9, [
+  // Area sudut
+  { x: -60, z: -60, rotation: 0 },
+  { x: 60, z: -60, rotation: Math.PI / 2 },
+  { x: -60, z: 60, rotation: Math.PI },
+  { x: 60, z: 60, rotation: -Math.PI / 2 },
+
+  // Area tengah kompleks
+  { x: -60, z: -15, rotation: 0 },
+  { x: 60, z: -15, rotation: Math.PI },
+  { x: -60, z: 15, rotation: Math.PI / 2 },
+  { x: 60, z: 15, rotation: -Math.PI / 2 }
+]);
+
+  // RUMAH KEDUA
+ loadEnvironmentModel('/models/house1.glb', 9, [
+  { x: -15, z: -60, rotation: Math.PI / 2 },
+  { x: 15, z: 60, rotation: -Math.PI / 2 },
+
+  // Area dalam kompleks
+  { x: -15, z: -15, rotation: 0 },
+  { x: 15, z: -15, rotation: Math.PI },
+  { x: -15, z: 15, rotation: Math.PI / 2 },
+  { x: 15, z: 15, rotation: -Math.PI / 2 }
+]);
+
+  // KARAKTER KUCING PERTAMA
+loadEnvironmentModel('/models/cat1.glb', 2.5, [
+  { x: -49, z: -53, rotation: 0 },
+  { x: 49, z: 53, rotation: Math.PI },
+  { x: -49, z: 20, rotation: Math.PI / 2 },
+  { x: 49, z: -20, rotation: -Math.PI / 2 }
+]);
+
+  // KARAKTER KUCING KEDUA
+loadEnvironmentModel('/models/cat2.glb', 2.5, [
+  { x: 49, z: -53, rotation: Math.PI / 2 },
+  { x: -49, z: 53, rotation: -Math.PI / 2 },
+  { x: -20, z: -49, rotation: 0 },
+  { x: 20, z: 49, rotation: Math.PI }
+]);
+
 
   loader.load(
     '/models/car1_kti.glb',
@@ -743,13 +921,25 @@ container.querySelector('#glbb-reset-btn').addEventListener('click', () => {
   const cameraOffset = new THREE.Vector3(0, 5, 11);
   const cameraTarget = new THREE.Vector3();
 
-  function updateCamera() {
+
+
+  function updateCamera(deltaTime) {
     const rotatedOffset = cameraOffset.clone()
-      .applyAxisAngle(new THREE.Vector3(0, 1, 0), car.rotation.y);
+      .applyAxisAngle(
+        new THREE.Vector3(0, 1, 0),
+        car.rotation.y
+      );
 
-    const desiredPosition = car.position.clone().add(rotatedOffset);
+    const desiredPosition = car.position.clone()
+      .add(rotatedOffset);
 
-    camera.position.lerp(desiredPosition, 0.08);
+    // Faktor smoothing konsisten terhadap FPS
+    const smoothFactor = 1 - Math.exp(-4 * deltaTime);
+
+    camera.position.lerp(
+      desiredPosition,
+      smoothFactor
+    );
 
     cameraTarget.set(
       car.position.x,
@@ -759,6 +949,29 @@ container.querySelector('#glbb-reset-btn').addEventListener('click', () => {
 
     camera.lookAt(cameraTarget);
   }
+
+// ==========================================
+// CHECK COLLISION
+// ==========================================
+
+function checkEnvironmentCollision() {
+  // Perkiraan area badan mobil
+  const carCenter = car.position.clone();
+  carCenter.y += 1;
+
+  const carCollisionSphere = new THREE.Sphere(
+    carCenter,
+    1.7
+  );
+
+  for (const collider of environmentColliders) {
+    if (carCollisionSphere.intersectsBox(collider)) {
+      return true;
+    }
+  }
+
+  return false;
+}
 
   // ==========================================
   // PHYSICS UPDATE
@@ -860,7 +1073,53 @@ container.querySelector('#glbb-reset-btn').addEventListener('click', () => {
     const movement = forward.clone()
       .multiplyScalar(state.speed * deltaTime);
 
-    car.position.add(movement);
+
+
+// Simpan posisi sebelum bergerak
+const previousPosition = car.position.clone();
+
+// Coba gerakkan mobil
+car.position.add(movement);
+
+// Periksa apakah mobil keluar dari jalan
+const outsideRoad = !isInsideRoad(car.position);
+
+// Periksa tabrakan dengan rumah dan kucing
+const hitEnvironment = checkEnvironmentCollision();
+
+if (outsideRoad || hitEnvironment) {
+  // Kembalikan mobil ke posisi sebelumnya
+  car.position.copy(previousPosition);
+
+  // Hentikan kecepatan mobil
+  state.speed = 0;
+  state.acceleration = 0;
+
+  if (outsideRoad) {
+    console.log('Road boundary reached!');
+  }
+
+  if (hitEnvironment) {
+    console.log('Collision detected!');
+  }
+}
+
+// ==========================================
+// ROAD BOUNDARY CHECK
+// ==========================================
+
+// ==========================================
+// MAP BOUNDARY CHECK
+// ==========================================
+
+function isInsideRoad(position) {
+  const boundary = 85;
+
+  return (
+    Math.abs(position.x) <= boundary &&
+    Math.abs(position.z) <= boundary
+  );
+}
 
     // Jarak tempuh adalah total panjang lintasan,
     // sehingga tetap bertambah saat mobil mundur.
@@ -920,7 +1179,7 @@ if (state.running) {
   }
 }
 
-updateCamera();
+updateCamera(deltaTime);
 updateStats();
 updateGraphs();
 
