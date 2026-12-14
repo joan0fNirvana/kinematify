@@ -820,17 +820,7 @@ export function renderModule3() {
               ticker timer.
             </p>
 
-            <div class="simulation-info">
-              <h3>Yang akan dipelajari</h3>
-              <ul>
-                <li>Perubahan grafik jarak terhadap waktu (s-t).</li>
-                <li>Grafik kecepatan terhadap waktu (v-t).</li>
-                <li>Grafik percepatan terhadap waktu (a-t).</li>
-                <li>Pola titik pada pita ticker timer.</li>
-                <li>Pengaruh perubahan kecepatan terhadap grafik.</li>
-              </ul>
-            </div>
-
+          
             
               <div id="glb-graphs-simulation"></div>
                 
