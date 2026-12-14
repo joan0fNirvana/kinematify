@@ -4,6 +4,7 @@ import { renderHome } from './pages/home.js';
 import { renderModule1, initModule1 } from './pages/module-1.js';
 import { renderModule2, initModule2 } from './pages/module-2.js';
 import { renderModule3, initModule3 } from './pages/module-3.js';
+import { renderModule4, initModule4 } from './pages/module-4.js';
 
 import { initRelativeMotion } from './simulations/relative-motion.js';
 
@@ -85,6 +86,12 @@ function renderPage() {
 
     initModule3();
 
+  // MODULE 4
+  } else if (window.location.hash === '#module-4') {
+
+    app.innerHTML = renderModule4();
+
+    initModule4();
 
   // HOME
   } else {

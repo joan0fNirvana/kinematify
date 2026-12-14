@@ -104,7 +104,7 @@ export function renderHome() {
             <div class="module-icon">↗</div>
             <h3>Gerak Lurus Berubah Beraturan</h3>
             <p>Eksplorasi gerak dengan percepatan konstan.</p>
-            <a href="#">Explore Module →</a>
+            <a href="#module-4">Explore Module →</a>
           </article>
 
         </div>

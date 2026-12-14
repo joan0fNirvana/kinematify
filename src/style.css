@@ -2991,4 +2991,319 @@ a {
   color: white;
   cursor: pointer;
 }
+   .glbb-sim-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      color: #e5edf7;
+    }
 
+    .glbb-sim-header h2 {
+      margin: 6px 0;
+      font-size: 1.5rem;
+    }
+
+    .glbb-sim-header p {
+      color: #94a3b8;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .glbb-sim-label {
+      color: #54c5e8;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    .glbb-scene {
+      position: relative;
+      width: 100%;
+      height: 480px;
+      overflow: hidden;
+      border: 1px solid rgba(148,163,184,.2);
+      border-radius: 16px;
+      background: #111827;
+    }
+
+    .glbb-scene canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .glbb-loading {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: #cbd5e1;
+      background: #111827;
+    }
+
+    .glbb-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .glbb-stat {
+      padding: 16px;
+      border: 1px solid rgba(148,163,184,.18);
+      border-radius: 12px;
+      background: #111c2e;
+    }
+
+    .glbb-stat span {
+      display: block;
+      color: #94a3b8;
+      font-size: .82rem;
+      margin-bottom: 8px;
+    }
+
+    .glbb-stat strong {
+      font-size: 1.25rem;
+      color: #54c5e8;
+    }
+
+    .glbb-stat small {
+      font-size: .72rem;
+      color: #94a3b8;
+    }
+
+    .glbb-control-panel {
+      padding: 20px;
+      border: 1px solid rgba(148,163,184,.18);
+      border-radius: 14px;
+      background: #111c2e;
+    }
+
+    .glbb-control-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .glbb-control-heading h3 {
+      margin: 0;
+    }
+
+    .glbb-control-heading span,
+    .glbb-keyboard-info,
+    .glbb-sim-note {
+      color: #94a3b8;
+      font-size: .82rem;
+    }
+
+    .glbb-keyboard-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-bottom: 20px;
+    }
+
+    .glbb-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .glbb-steering,
+    .glbb-driving {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .glbb-control-btn,
+    .glbb-action-buttons button {
+      border: 1px solid rgba(148,163,184,.25);
+      border-radius: 10px;
+      padding: 12px 20px;
+      color: #e5edf7;
+      background: #26364d;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .glbb-control-btn:active,
+    .glbb-action-buttons button:active {
+      transform: scale(.97);
+      filter: brightness(1.2);
+    }
+
+    .glbb-gas-btn {
+      background: #176b55;
+    }
+
+    .glbb-brake-btn {
+      background: #9b3b46;
+    }
+
+    .glbb-reverse-btn {
+      background: #765b2d;
+    }
+
+    .glbb-action-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .glbb-action-buttons button:first-child {
+      background: #087ca3;
+    }
+
+    .glbb-sim-note {
+      margin: 16px 0 0;
+      line-height: 1.5;
+    }
+
+ @media (max-width: 650px) {
+
+  .glbb-sim-wrapper {
+    gap: 14px;
+  }
+
+  .glbb-scene {
+    height: 300px;
+    border-radius: 12px;
+  }
+
+  .glbb-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .glbb-stat {
+    padding: 12px;
+  }
+
+  .glbb-control-panel {
+    padding: 14px;
+  }
+
+  .glbb-controls {
+    gap: 14px;
+  }
+
+  .glbb-steering,
+  .glbb-driving {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .glbb-control-btn {
+    min-height: 54px;
+    min-width: 64px;
+    flex: 1;
+    font-size: 1rem;
+  }
+
+  .glbb-gas-btn,
+  .glbb-brake-btn {
+    min-height: 60px;
+  }
+
+  .glbb-action-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .glbb-action-buttons button {
+    padding: 12px 6px;
+    font-size: 0.8rem;
+  }
+}
+.glbb-graphs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.glbb-graph-card {
+  padding: 20px;
+  background: #111c2e;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 14px;
+  min-width: 0;
+}
+
+.glbb-graph-card h3 {
+  margin: 0 0 8px;
+  color: #e5edf7;
+}
+
+.glbb-graph-card p {
+  margin: 0 0 16px;
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+.glbb-graph-card canvas {
+  display: block;
+  width: 100%;
+  height: 240px;
+}
+
+@media (max-width: 650px) {
+  .glbb-graphs {
+    grid-template-columns: 1fr;
+  }
+}
+
+.glbb-physics-settings {
+  padding: 22px;
+  background: #111c2e;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 14px;
+}
+
+.glbb-physics-header h3 {
+  margin: 0 0 6px;
+  color: #e5edf7;
+}
+
+.glbb-physics-header p {
+  margin: 0 0 22px;
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+.glbb-setting-item {
+  margin-bottom: 20px;
+}
+
+.glbb-setting-item:last-child {
+  margin-bottom: 0;
+}
+
+.glbb-setting-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+}
+
+.glbb-setting-label strong {
+  color: #54c5e8;
+  font-variant-numeric: tabular-nums;
+}
+
+.glbb-setting-item input[type="range"] {
+  width: 100%;
+  accent-color: #54c5e8;
+  cursor: pointer;
+}
