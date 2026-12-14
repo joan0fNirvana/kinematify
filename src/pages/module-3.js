@@ -1,4 +1,5 @@
 import { initGLBGraphsSimulation } from '../simulations/glb-graphs.js';
+import { initMeetingOvertakingSimulation } from '../simulations/glb-meeting-overtaking.js';
 
 export function renderModule3() {
   return `
@@ -373,7 +374,24 @@ export function renderModule3() {
   </div>
 </article>
 
+<div class="simulation-cta">
+  <div class="simulation-cta-content">
+    <p class="eyebrow">INTERACTIVE EXPERIENCE</p>
+    <h3>Eksplorasi Grafik Gerak Lurus Beraturan</h3>
+    <p>
+      Amati hubungan antara kecepatan, jarak, dan waktu
+      melalui grafik interaktif dalam simulasi GLB.
+    </p>
+  </div>
 
+  <button
+    class="simulation-cta-button"
+    id="go-to-glb-graphs"
+    type="button"
+  >
+    Coba Simulasi Grafik GLB →
+  </button>
+</div>
 
           <!-- C. BERPAPASAN DAN SUSUL-MENYUSUL -->
           <article class="lesson-card">
@@ -534,8 +552,27 @@ export function renderModule3() {
             </div>
           </article>
 
-        </div>
+<div class="simulation-cta">
+  <div class="simulation-cta-content">
+    <p class="eyebrow">INTERACTIVE EXPERIENCE</p>
+    <h3>Eksplorasi Berpapasan dan Susul-Menyusul</h3>
+    <p>
+      Amati pergerakan dua kendaraan dan pahami
+      bagaimana waktu serta posisi pertemuan keduanya
+      dapat dihitung melalui simulasi 3D.
+    </p>
+  </div>
 
+  <button
+    class="simulation-cta-button"
+    id="go-to-meeting-simulation"
+    type="button"
+  >
+    Coba Simulasi Berpapasan →
+  </button>
+</div>
+
+        </div>
 
         <!-- ================================= -->
         <!-- TAB 2: CONTOH SOAL -->
@@ -809,15 +846,14 @@ export function renderModule3() {
           </div>
 
           <!-- SIMULATION 1 -->
-          <article class="lesson-card">
-            <span class="lesson-number">01</span>
+          <article class="lesson-card" id="glb-graphs-card">
+  <span class="lesson-number">01</span>
 
-            <h2>Grafik GLB dan Ticker Timer</h2>
+            <h2>Grafik GLB</h2>
 
             <p>
               Amati hubungan antara jarak, kecepatan, dan waktu
-              melalui grafik gerak serta pola titik pada pita
-              ticker timer.
+              melalui grafik gerak.
             </p>
 
           
@@ -830,8 +866,8 @@ export function renderModule3() {
 
 
           <!-- SIMULATION 2 -->
-          <article class="lesson-card">
-            <span class="lesson-number">02</span>
+          <article class="lesson-card" id="glb-meeting-card">
+  <span class="lesson-number">02</span>
 
             <h2>Berpapasan dan Susul-Menyusul</h2>
 
@@ -840,28 +876,10 @@ export function renderModule3() {
               untuk memahami proses berpapasan dan susul-menyusul.
             </p>
 
-            <div class="simulation-info">
-              <h3>Yang akan dipelajari</h3>
-              <ul>
-                <li>Pergerakan dua kendaraan dari arah berlawanan.</li>
-                <li>Waktu dan posisi saat kedua kendaraan berpapasan.</li>
-                <li>Pergerakan dua kendaraan yang bergerak searah.</li>
-                <li>Pengaruh perbedaan kecepatan terhadap waktu menyusul.</li>
-                <li>Pengaruh jarak awal dan waktu keberangkatan.</li>
-              </ul>
-            </div>
+            
 
-            <div class="simulation-stage">
-              <div class="illustration-placeholder">
-                <p class="eyebrow">SIMULATION 02</p>
-                <h3>Meeting & Overtaking</h3>
-                <p>
-                  Area simulasi dua kendaraan berpapasan
-                  dan saling menyusul akan tersedia di sini.
-                </p>
-                <span>SIMULATION COMING SOON</span>
-              </div>
-            </div>
+           <div id="glb-meeting-overtaking-simulation"></div>
+
           </article>
 
         </div>
@@ -1189,14 +1207,24 @@ function openTab(tabName) {
 
   // Inisialisasi simulasi hanya saat tab simulasi dibuka
   if (tabName === 'simulasi') {
-    const simulationContainer = document.querySelector(
-      '#glb-graphs-simulation'
-    );
 
-    if (simulationContainer) {
-      initGLBGraphsSimulation(simulationContainer);
-    }
+  const graphContainer = document.querySelector(
+    '#glb-graphs-simulation'
+  );
+
+  if (graphContainer) {
+    initGLBGraphsSimulation(graphContainer);
   }
+
+  const meetingContainer = document.querySelector(
+    '#glb-meeting-overtaking-simulation'
+  );
+
+  if (meetingContainer) {
+    initMeetingOvertakingSimulation(meetingContainer);
+  }
+
+}
 }
 
   // Tampilkan materi saat halaman pertama dibuka
@@ -1208,6 +1236,34 @@ function openTab(tabName) {
     });
   });
 
+// =====================================
+// SIMULATION CTA BUTTONS
+// =====================================
+
+const graphCTA = document.querySelector('#go-to-glb-graphs');
+const meetingCTA = document.querySelector('#go-to-meeting-simulation');
+
+graphCTA?.addEventListener('click', () => {
+  openTab('simulasi');
+
+  requestAnimationFrame(() => {
+    document.querySelector('#glb-graphs-card')?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  });
+});
+
+meetingCTA?.addEventListener('click', () => {
+  openTab('simulasi');
+
+  requestAnimationFrame(() => {
+    document.querySelector('#glb-meeting-card')?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  });
+});
 
   // =====================================
   // QUIZ SYSTEM
