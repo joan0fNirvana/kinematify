@@ -34,7 +34,7 @@ export function renderModule3() {
           </button>
 
           <button class="module-tab" data-tab="simulasi">
-            03. Simulasi
+            03. Simulasi 3D
           </button>
 
           <button class="module-tab" data-tab="latihan">

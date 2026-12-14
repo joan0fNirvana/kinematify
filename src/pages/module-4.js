@@ -33,7 +33,7 @@ export function renderModule4() {
           </button>
 
           <button class="module-tab" data-tab="simulasi">
-            03. Simulasi
+            03. Simulasi 3D
           </button>
 
           <button class="module-tab" data-tab="latihan">
@@ -735,15 +735,7 @@ export function renderModule4() {
           </div>
 
           <article class="lesson-card" id="glbb-driving-card">
-            <span class="lesson-number">01</span>
-
-            <h2>Third-Person Driving Simulator</h2>
-
-            <p>
-              Gunakan kontrol kendaraan untuk mengalami
-              gerak dipercepat dan diperlambat secara langsung.
-              Kamera akan mengikuti kendaraan dari belakang.
-            </p>
+           
 
             <div id="glbb-driving-simulation">
               <div class="simulation-callout">
